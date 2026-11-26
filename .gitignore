@@ -38,3 +38,6 @@ results/ccx/
 # Private material that never belongs in the public repository
 notes/private/
 submission_package/
+
+# Local working map. Not part of the record.
+REPO_MAP.txt
