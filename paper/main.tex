@@ -1,0 +1,454 @@
+% paper/main.tex
+% Structures preprint. Sized-design numbers are the frozen record
+% (ShellBench v0.3.0, CalculiX 2.21). Do not retype the boundary table.
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath,amssymb,booktabs,graphicx,subcaption,siunitx,array}
+\usepackage{hyperref}
+
+\sisetup{
+  detect-all,
+  group-minimum-digits=6,
+  range-phrase={ to }
+}
+\DeclareSIUnit{\gacc}{\text{g}}
+\DeclareSIUnit{\kgcom}{kgCO_{2}e/m^{2}}
+\DeclareSIUnit{\kgcov}{kgCO_{2}e/m^{3}}
+\DeclareSIUnit{\kgcok}{kgCO_{2}e/kg}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdftitle={When Does Seismic Form-Finding Reduce Embodied Carbon in Thin Concrete Shells?},
+  pdfauthor={Syed Nafiz Reja Hasib}
+}
+
+\journal{Structures}
+\date{}
+
+% Title-page footer: the class prints \today. Keep the journal line and drop the date.
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape
+    Preprint submitted to Structures\hfill}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When Does Seismic Form-Finding Reduce Embodied Carbon in Thin Concrete Shells? Governing Buckling and Minimum-Thickness Limits Across 168 Designs}
+
+\author[inst1]{Syed Nafiz Reja Hasib\corref{cor1}\fnref{fn1}}
+\ead{syednafiz2811@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\fntext[fn1]{ORCID: 0009-0002-7162-7890.}
+\affiliation[inst1]{organization={Independent Researcher}}
+
+\begin{abstract}
+Across 168 feasible thin concrete shells, 84 pairs of a gravity-only force-density form and a seismic-aware form at plateau accelerations from 0 to \qty{0.6}{\gacc}, 79 pairs stay inside a pre-registered 5\% band on modules A1--A3. Seventy-seven pairs share one thickness. Two \qty{20}{m} corner pairs, rise/span 0.10, drop from \qty{265}{mm} to \qty{260}{mm}, a carbon change of $-1.93\%$ and $-1.99\%$. Linear buckling governs all 84 corner shells. The median first factor $\lambda_1$ is 5.136. The \qty{50}{mm} floor governs all 84 edge shells, where $\lambda_1$ runs from 14 to 252. Compression peaks at $0.51$ of the design strength. Deflection peaks at $0.285$ of span/300. Five pairs cross 5\%. They are \qty{10}{m} corner shells at rise/span 0.15 and \qty{0.1}{\gacc} to \qty{0.5}{\gacc}, and the carbon change is $-5.48\%$ to $-5.67\%$. The cause is one \qty{5}{mm} step at $\lambda_1 = 5$. At \qty{85}{mm} the gravity factor is 4.978497 and fails at every acceleration. The seismic-aware form passes at \qty{0.1}{\gacc} to \qty{0.5}{\gacc} ($\lambda_1 = 5.015647$, 5.043591, 5.051928, 5.045256 and 5.027792) and fails at \qty{0.6}{\gacc} ($\lambda_1 = 4.999365$). In the pre-registered scope that crossing is absent from 0 of 10 cells on the $61 \times 61$ network and from 0 of 10 cells at $\lambda \geq 3$ and at $\lambda \geq 8$, on each span. At $\lambda \geq 3$ the \qty{10}{m} sign reverses, and gravity is cheaper by up to 8.4\%.
+\end{abstract}
+
+\begin{keyword}
+thin concrete shell \sep force density method \sep embodied carbon \sep linear buckling \sep minimum thickness \sep seismic form-finding
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+A thin concrete shell carries load mainly by membrane force, so the concrete volume can be small next to a slab in bending. Measured cases include a built and tested thin-shell floor \cite{Hawkins2019}, shell floors reported to cut cradle-to-gate carbon by up to 65\% against flat slabs \cite{Jayasinghe2022}, a segmented prototype at about 50\% \cite{Oval2023}, a fabricated thin vault \cite{Liew2017}, and a rib-stiffened vault whose dynamics were optimised on their own \cite{Wu2020}. Force density, linear checks and reinforcement design are used together for low-carbon reinforced concrete shells under gravity \cite{Leonardi2026}. Reconfigurable segmented shells \cite{Nuh2025} and thin-shell foundations \cite{Feickert2023} take the same question past a fixed roof.
+
+Those results are for gravity, or for a dynamic check of one gravity form. A shape that is light under gravity need not stay light once a horizontal acceleration is admitted. The force density method solves the free coordinates from network equilibrium \cite{Schek1974}, in the line of the cable-net treatment \cite{Linkwitz1971}. The same toolbox includes dynamic relaxation \cite{Barnes1999}, the continuum methods reviewed by Bletzinger and co-workers \cite{Bletzinger2005}, the natural force density method on irregular triangles \cite{Pauletti2008}, the comparison with thrust networks \cite{Veenendaal2012}, thrust network analysis itself \cite{Block2007}, and the architectural account of Adriaenssens, Block, Veenendaal and Williams \cite{Adriaenssens2014}.
+
+Seismic form-finding is developed where the material cannot take tension, so the thrust has to stay inside the section. Michiels and Adriaenssens put a lateral load into the form-finding of masonry shells \cite{Michiels2017IASS} and of masonry arches \cite{Michiels2018CS}, and later form-found corrugated shells and checked them by pushover analysis \cite{Michiels2019}. Compression-only shells under vertical and horizontal body forces have been treated with an Airy stress function \cite{Olivieri2025}. A form found for an arch under in-plane seismic load has been reported to save 10\% to 50\% of material against a constant-thickness arch \cite{MalagaChuquitaype2022}. Masonry domes under seismic load have been assessed by static limit analysis \cite{Nodargi2021}, and shell-supported footbridges have been form-found with horizontal earthquake forces included \cite{Fenu2020}. There the form does the job that reinforcement would otherwise do. This study extends that lateral-load idea to reinforced concrete. It does not reproduce the Michiels algorithm.
+
+Reinforced concrete does not need a compression-only shape. A shell of ordinary thickness already contains a minimum of reinforcement, and seismic studies have mostly taken a gravity form as given. Cylindrical roofs with spans below \qty{30}{m} have been reported to remain elastic under earthquake excitation, because a stiff, light shell has a short period \cite{Hammood2023}. Nonlinear analyses of force-density reinforced concrete shells report that geometric imperfections reduce ultimate capacity by 22.1\% to 45.2\% \cite{PerezVega2026}. Fragility analysis of a free-form triangular shell places the damage near the supports, and finds considerable damage more likely once the peak ground acceleration exceeds \qty{0.6}{\gacc} \cite{CaycedoGarcia2025}. The parameters that govern earthquake resistance of reinforced concrete shells have been identified on shells that were not form-found for the earthquake \cite{Michiels2017ES}. What is open is the carbon consequence of doing that form-finding. A search for this project did not find a study that reports A1--A3 carbon of a seismic-aware form against a gravity form, for reinforced concrete shells sized to the same stability and code checks. This paper answers one pre-registered version of that question.
+
+The decision rule was fixed before the design runs. At each paired cell the relative carbon is $(\text{seismic} - \text{gravity}) / \text{gravity}$, on modules A1--A3, using the GB/T 51366-2019 factors recorded in ShellBench \cite{GBT51366,ShellBench}. A difference below 5\% in absolute value is no meaningful difference. The headline that seismic-aware form-finding is cheaper is allowed only if it holds at all four corners of a $\pm 25\%$ factor band, at rise/span 0.15, for both support types, at every plateau acceleration $S_a \geq \qty{0.2}{\gacc}$ (10 cells on each span), and again at buckling limits of 3 and of 8 and on a $61 \times 61$ network. The result is a boundary, read here as a design map. The strategy moves the carbon by more than 5\% only when a shell sits within one \qty{5}{mm} of a governing limit. Elsewhere buckling, well above the limit, or the \qty{50}{mm} floor, sets the thickness. Changing the form-finding load inside those caps does not change the carbon.
+
+Section~\ref{sec:methods} defines the 168 shells. Section~\ref{sec:verify} records the checks fixed before the runs and the checks added after the freeze. Section~\ref{sec:results} gives the governing limits, the paired carbon, the \qty{85}{mm} step and the formwork areas. Section~\ref{sec:discussion} states where a different model could move the conclusion.
+
+\section{Methodology and parametric matrix}
+\label{sec:methods}
+
+\subsection{Design space}
+\label{sec:space}
+
+The matrix is $2 \times 2 \times 3 \times 2 \times 7 = 168$ designs (Table~\ref{tab:space}). The plan is square. The span is \qty{10}{m} or \qty{20}{m}. The supports are four corners, or four continuous edges. The target rise-to-span ratio is 0.10, 0.15 or 0.20. The strategy is gravity-only or seismic-aware. The plateau spectral acceleration $S_a$ is 0, 0.1, 0.2, 0.3, 0.4, 0.5 or \qty{0.6}{\gacc}. An 84-cell pair is two strategies at the same span, supports, rise and $S_a$. Every one of the 168 designs is feasible on the frozen record.
+
+\begin{table}[htbp]
+\centering
+\caption{Design space. One uniform thickness, plus local support zones. Corner free edges are inset by $0.10$ times the span.}
+\label{tab:space}
+\begingroup
+\input{tables/latex/table1_design_space.tex}
+\endgroup
+\end{table}
+
+Corner supports leave four free edges. With equal force densities those edges were drawn in by $0.24$ times the span and the shell kept 38\% of the plan. The designs therefore inset each free edge by $0.10$ times the span. The boundary force-density factor that produces the inset is 18.5, the same value on every span and every rise. The form-finding network has $41 \times 41$ nodes. The sensitivity network has $61 \times 61$ nodes. The finite-element mesh uses one eight-node S8R shell for each $3 \times 3$ patch of the $41$-node grid, which is $20 \times 20 = 400$ elements.
+
+\subsection{Force density, gravity-only and seismic-aware}
+\label{sec:fdm}
+
+The free coordinates follow Schek \cite{Schek1974}. With the branch-node matrix split into free and fixed columns $\mathbf{C}_f$ and $\mathbf{C}_x$, and with diagonal force densities $\mathbf{Q}$, the free coordinates $\mathbf{x}_f$ solve
+\begin{equation}
+\label{eq:fdm}
+\mathbf{C}_f^{\mathsf T} \mathbf{Q} \mathbf{C}_f \, \mathbf{x}_f
+  = \mathbf{p}_f - \mathbf{C}_f^{\mathsf T} \mathbf{Q} \mathbf{C}_x \, \mathbf{x}_x ,
+\end{equation}
+separately in $x$, $y$ and $z$. The nodal load is $\mathbf{p} = W(S_a,\, 0,\, -1)$, with $z$ upward and $W$ the nodal weight. The load is uniform on plan area. A horizontal acceleration is the device used by Michiels and Adriaenssens \cite{Michiels2018CS}. Their algorithm was not reproduced. On this network a uniform lateral load only shears the gravity form.
+
+The gravity-only strategy uses $S_a = 0$ in Eq.~\eqref{eq:fdm}, whatever acceleration is later applied in the finite-element checks. The seismic-aware strategy builds four thrust surfaces. Each is the gravity form scaled in $z$ and shifted in plan by $-S_a$ times that scaled height, along one of $\pm x$ and $\pm y$. The mid-surface is the midrange of the four surfaces, scaled back to the target rise. At $S_a = 0$ the two strategies are the same geometry. The horizontal shifts of the four surfaces cancel, so the seismic-aware shell does not walk sideways. The crown rises, by the amounts in Fig.~\ref{fig:gallery}. An envelope thickness is computed and stored. It is not a sizing check.
+
+\subsection{Sizing checks}
+\label{sec:sizing}
+
+Thickness is one value over the shell, plus local thickening at supports if the support zone needs it. The search starts at \qty{50}{mm} and steps by \qty{5}{mm}. The accepted thickness is the smallest that passes every check below. The step under it is always run, and it fails. A thickness above span/50 would have been marked infeasible. No design reaches that cutoff.
+
+Four checks are applied.
+
+\begin{enumerate}
+\item Linear buckling. CalculiX \texttt{*BUCKLE} supplies a load factor. The design value is the lowest factor over the load cases, and it must be at least 5. The matrix is repeated at 3 and at 8. The deck asks for four factors and keeps the lowest. One requested factor had read high by up to 0.26\% near 5 and by up to 3.6\% near 8. After the change, 173 designs were rechecked and none would have failed the limit it had been given.
+\item Compression. Principal compression outside a radius of $0.20$ times the span from each plan corner must not exceed $f_c$. The corner zone is omitted because the elastic stress at a point support is singular. The omission does not add a strength. It refuses a peak the mesh cannot represent.
+\item Deflection. Service displacement must not exceed span/300. The pre-registration named the quasi-permanent combination. That live-load factor is not in ShellBench, so the check uses the characteristic combination, live factor 1. The substitution is in the sizing code. The check governs no design.
+\item Minimum thickness, \qty{50}{mm}, already the start of the search.
+\end{enumerate}
+
+Reinforcement is designed each way. The area is the tensile force divided by $f_y$, and not less than $\rho_{\min} = 0.0021375$ each way. That minimum is the ShellBench slab minimum, applied here to the shell. The four horizontal directions are enveloped. Support-zone concrete is counted. On the sized set the minimum, rather than the seismic tension, supplies almost all of the steel.
+
+Two limits are assumptions. ACI 318.2-14 requires that instability of a thin shell be precluded and gives no numerical factor \cite[cl.~3.1.8]{ACI3182}. The factor of 5 follows the reduction-factor approach for reinforced concrete shells in the IASS recommendations \cite{IASS1979}. Dul\'acska and Koll\'ar give a safety factor from 1.50 to 3.00 that rises with slenderness (their Table 3) \cite{Dulacska1995}. Taking that factor as 3.0, a limit of 3 assumes a combined reduction of 1.0, a limit of 5 assumes 0.6, and a limit of 8 assumes 0.375. Those three numbers are arithmetic on 3.0. They are not knockdowns computed shell by shell. The baseline is 5, and the repeats show how the carbon moves when the assumption moves. The same paper gives accidental imperfection amplitudes of one quarter to three quarters of the wall thickness. Those amplitudes are not applied to the mesh. The clauses and the table should be confirmed in the printed sources.
+
+\subsection{Materials, loads and A1--A3 carbon}
+\label{sec:loads}
+
+Every value in Table~\ref{tab:inputs} is read from ShellBench v0.3.0 \cite{ShellBench}. None is typed into this study. The concrete is linear elastic. Poisson's ratio is the value ShellBench records against GB 50010-2010 (2015 edition), clause 4.1.5 \cite{GB50010}. The unit weight in the table is the value used. A derived density stored beside it is not. The superimposed dead load is the ShellBench roof dead load with the slab in that load removed. The live load is the non-accessible roof value, read against the load code \cite{GB50009}. Each clause in the table should be confirmed in the printed code.
+
+\begin{table}[htbp]
+\centering
+\caption{Materials, loads, combination factors and A1--A3 carbon factors, read from ShellBench v0.3.0. Confirm each recorded clause in the printed code. Carbon factors are also evaluated at four independent $\pm 25\%$ corners.}
+\label{tab:inputs}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Value & Recorded source \\
+\midrule
+$E_c$ & \qty{32.5}{GPa} & ShellBench anchor frame \\
+$\nu_c$ & 0.2 & GB 50010-2010 (2015), cl.~4.1.5 \\
+Unit weight & \qty{25.0}{kN/m^3} & ShellBench baseline \\
+Superimposed dead load & \qty{1.224}{kPa} on plan & Roof dead load, slab removed \\
+Roof live load & \qty{0.5}{kPa} on plan & Non-accessible roof \\
+$f_c$, $f_t$, $f_y$ & 19.1, 1.71, \qty{360}{MPa} & ShellBench design strengths \\
+$\gamma_G$, $\gamma_Q$ & 1.3, 1.5 & Partial factors \\
+Seismic combination & $1.3 G_E + 1.4 E_h$ & GB 55002-2021, cl.~4.3.2 \\
+Live load in $G_E$ & 0 & Roof combination coefficient \\
+$T_g$ & \qty{0.35}{s} & ShellBench anchor period \\
+C40 concrete & \qty{340}{\kgcov} & GB/T 51366-2019 \\
+HRB400 steel & \qty{2.34}{\kgcok} & GB/T 51366-2019 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The seismic combination is the factor pair ShellBench records against GB 55002-2021, clause 4.3.2 \cite{GB55002}. The live-load share inside $G_E$ is 0. The period $T_g$ is the ShellBench anchor, read in the setting of the seismic code \cite{GB50011}. The analysis does not run a modal spectrum. It applies $S_a$ as a number.
+
+Carbon is modules A1--A3 for concrete and bar steel, per square metre of plan, at the GB/T 51366-2019 factors in Table~\ref{tab:inputs} \cite{GBT51366}. The ICE database is not used. Its licence does not allow those values in a public repository. Each factor is also moved by $\pm 25\%$, independently, so every cell has four band corners. A verdict that changes between corners is not a headline. ShellBench has no formwork factor, and this study does not supply one. Formwork enters only as a soffit-area ratio (Section~\ref{sec:formwork}).
+
+The finite-element deck is written for CalculiX 2.21 \cite{Dhondt2004}: static stress, a first natural period $T_1$, and linear buckling. A cross-check of the deck against the ShellBench shell wrapper, on four gravity shells, is reported with the verification. The frozen sizing run used 9 steps, \qty{6740}{s} and 4 workers. All 168 designs were feasible, and the record check found 0 mismatches against the earlier day columns. The release that contains the sized designs and the later verification files is ShellForm v0.2.0 \cite{ShellForm}.
+
+\subsection{Scope of the mechanical model}
+\label{sec:scope}
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\smallskip
+\noindent\textbf{Scope.}
+Buckling is a linear CalculiX \texttt{*BUCKLE} factor. The sizing limit is $\lambda_1 \geq 5$. The same designs are repeated at 3 and at 8. Imperfection, creep and cracking are not in the mesh.
+
+The seismic action is $S_a \times G_E$ as a static horizontal load, taken separately in each plan direction. There is no vertical component. It is not a response-spectrum analysis and it is not a time history. $S_a$ is the plateau acceleration of the code spectrum \cite{GB50011}. Corner shells lie on that plateau: baseline $T_1$ reaches \qty{0.308}{s} against $T_g = \qty{0.35}{s}$. Seventy of the 84 edge shells have $T_1 < \qty{0.1}{s}$, where the spectral ordinate is 0.607 to 0.946 of the plateau, so the plateau $S_a$ is an upper value for them.
+
+Serviceability uses the characteristic live load, live factor 1, in place of the quasi-permanent combination named in the pre-registration. The check does not govern. The sized-set peak is 0.2846 of span/300. Fig.~\ref{fig:mechanism} states that peak as at most 0.28 of span/300.
+
+Compression omits a zone of radius $0.20$ times the span at each corner. The elastic peak at a point support is singular.
+
+Carbon is A1--A3 at the central factors, with the $\pm 25\%$ band of Section~\ref{sec:loads}. Absolute formwork carbon is not computed. Section~\ref{sec:formwork} reports soffit area. On five cells a formwork term is not guaranteed to leave the verdict inside 5\%.
+
+ShellLab is a separate browser port of the force-density solver. Its checked-in coordinate tolerance is $1 \times 10^{-9}$~m. The same test file also checks a \qty{3}{m} rise to $1 \times 10^{-12}$ and a symmetry residual to $1 \times 10^{-10}$. Those two checks are not the fixture coordinate check. This study does not report agreement to $10^{-13}$~m.
+\smallskip
+\end{minipage}}
+\end{center}
+
+AI coding and editing tools assisted with the analysis code, the language and the figures. The author set the question, the 5\% rule and the design space. The declaration below is the statement for the writing process.
+
+\section{Verification, mesh convergence, and regression testing}
+\label{sec:verify}
+
+Tolerances for S1--S5 were fixed before any design run. Table~\ref{tab:validation} is that record. The five checks test the form-finding solver and the period cutoff. They do not test the carbon.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered solver checks and the finite-element cross-check. S4 is the closed-form lean of a parabolic arch, not a published arch of Michiels and Adriaenssens. S1--S3 use the four baseline networks at rise/span 0.15.}
+\label{tab:validation}
+\begingroup
+\setlength{\tabcolsep}{3.2pt}%
+\makeatletter
+\renewcommand{\raggedright}{%
+  \let\\\@centercr
+  \rightskip\z@\@plus 1fil
+  \leftskip\z@skip
+  \@rightskip\rightskip
+  \parindent\z@
+  \hyphenpenalty=20
+  \exhyphenpenalty=20
+  \relax}%
+\makeatother
+\hyphenation{dis-place-ment}
+\input{tables/latex/table3_validation.tex}
+\endgroup
+\end{table}
+
+S1 compares the two strategies at $S_a = 0$. The largest coordinate difference on four $41 \times 41$ networks is \qty{0}{m}. S2 checks nodal equilibrium under gravity plus \qty{0.6}{\gacc}. The residual is $1.4 \times 10^{-11}$ of the load, against a tolerance of $1 \times 10^{-9}$. S3 rotates the loads and the supports and asks for the same rotation of the form. The residual is $5.4 \times 10^{-16}$. S4 is the closed-form lean of a parabolic arch under uniform horizontal acceleration, used because a published arch could not be rebuilt from the inputs then available. It covers 18 arch cases and 72 shell cases, with residual $2.1 \times 10^{-11}$. At rise/span $1/4$, span \qty{10}{m} and \qty{0.3}{\gacc}, the crown lean is \qty{0.75}{m}. S4 is not an arch of Michiels and Adriaenssens \cite{Michiels2018CS}.
+
+S5 requires $T_1 \leq T_g = \qty{0.35}{s}$ on every sized design. There are 0 failures. Baseline periods run from \qty{0.029}{s} to \qty{0.308}{s}. The longest period in any variant is \qty{0.341}{s}, on the \qty{20}{m} corner shells at a buckling limit of 3. Corner designs sit on the plateau. Most edge designs do not, so the horizontal load used for them is high relative to a code ordinate at their own period.
+
+The shell deck was compared with \texttt{shellbench.shellfe} on four gravity shells. The displacement difference is 0. The first buckling factor differs by at most 0.002575 (0.26\%), inside the 2\% tolerance of that wrapper. The MacNeal and Harder set and the Scordelis and Lo roof were not rerun \cite{MacNeal1985,Scordelis1964}. The closed-form shell check on this S8R element and this \texttt{*BUCKLE} path is V1.
+
+V1--V5 were run after the freeze. They were not pre-registered. CalculiX was 2.21. Fig.~\ref{fig:s1} collects them.
+
+V1 is a complete sphere under uniform pressure, the problem of Zoelly \cite{Zoelly1915}, at radius \qty{5}{m} and thickness \qty{0.10}{m} and \qty{0.05}{m} (radius over thickness 50 and 100). Meshes run from 384 to 3456 S8R elements. On the finest mesh the buckling pressure is high by $+0.019645$ at radius/thickness 50 and by $+0.013278$ at radius/thickness 100, inside a 3\% limit. The 384-element mesh at radius/thickness 50 is high by $+0.03547$ and fails. Membrane displacement is stiff by 1.49\% and 0.75\%. A circular-arc estimate puts the sized shells at radius/thickness about 78 to 520. The sphere was not run above 100, so the thin end sits outside the checked range. Imperfect spheres collapse below the linear eigenvalue \cite{Hutchinson2016}, which is why the sizing limit is not 1.
+
+V2 refines eight frozen designs from 21 to 81 nodes on a side. The tolerance fixed in the verification record is 0.015. From 61 to 81 nodes the buckling factor changes by at most 0.006230964372963554 and passes. Edge deflection changes by 0.01476507534126914 and passes. Corner service deflection changes by 0.05817705984846855, so \texttt{passed\_deflection} is false. The largest 81-node deflection is 0.18230638721548786 of span/300. The failed check does not size a shell. On the 168 designs the peak demand is 0.2846 of span/300 (Fig.~\ref{fig:mechanism}), so deflection stays non-governing. The failure is the point-support displacement. Fig.~\ref{fig:carbonlam} is carbon against $\lambda_1$, not deflection.
+
+V3 is the force-density residual on 84 solves with unit nodal weights. The worst residual is $2.183 \times 10^{-11}$~N, inside $1 \times 10^{-10}$~N.
+
+V4 is the membrane share of strain energy: 0.763 to 0.999 under gravity and 0.772 to 0.999 under the seismic case. Corners lie between 76.3\% and 89.2\%, edges between 91.0\% and 99.9\%. Where $S_a > 0$, the seismic-aware form has the smaller membrane share in all 72 cells, on both ultimate cases, by up to 13 percentage points. Bending does not set the thickness, except at the one-step boundary of Section~\ref{sec:step}.
+
+{\emergencystretch=8em
+V5 is the soffit-area comparison of Section~\ref{sec:formwork}.
+On all 84 cells the largest absolute relative area difference is 0.014441338775955659.
+The flag \texttt{verdict\_}\allowbreak\texttt{safe\_}\allowbreak\texttt{for\_}\allowbreak\texttt{any\_}\allowbreak\texttt{formwork} is true on 79 cells and false on the five that cross the 5\% carbon band.\par}
+
+The automated suite, run with the project environment, passes 125 of 125 pytest checks in \qty{59.46}{s}. The suite includes the CalculiX cases. The binary on that path reports CalculiX 2.23. The frozen sizing record, and the verification metadata, both report CalculiX 2.21. The passing suite does not replace that string, and the sized-design numbers were not recomputed under 2.23.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/figS1_verification.pdf}
+\caption{Verification after the freeze. (a) Sphere buckling, V1. (b) Change in $\lambda_1$, V2. (c) Service deflection, V2, including the corner-support failure of the 0.015 tolerance. (d) Force-density residual, V3. (e) Membrane share, V4. (f) Soffit-area difference, V5. ShellBench tag v0.3.0.}
+\label{fig:s1}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Governing limit states across 168 designs}
+\label{sec:governing}
+
+Fig.~\ref{fig:gallery} shows the shapes the two strategies actually produce, at rise/span 0.15. At \qty{0.6}{\gacc} the seismic-aware crown rises by \qty{72}{mm} on the \qty{10}{m} corner shell and by \qty{144}{mm} on the \qty{20}{m} corner shell, and by \qty{63}{mm} and \qty{125}{mm} on the edge shells. The net horizontal shift is zero. Corner shells dip by at most \qty{4.2}{mm} (\qty{20}{m}, \qty{0.3}{\gacc}). Edge shells do not dip. The geometric change is a small rise, not a new structural system.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../figures/gallery_10m.pdf}
+\caption{\qty{10}{m}.}
+\end{subfigure}
+\vspace{0.6em}
+\begin{subfigure}{\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../figures/gallery_20m.pdf}
+\caption{\qty{20}{m}.}
+\end{subfigure}
+\caption{Gravity-only and seismic-aware forms at rise/span 0.15. The horizontal shift of the four thrust surfaces cancels and the crown rises. ShellBench tag v0.3.0.}
+\label{fig:gallery}
+\end{figure}
+
+What sets the thickness is not that rise. Buckling governs all 84 corner-supported shells. The \qty{50}{mm} floor governs all 84 edge-supported shells (Fig.~\ref{fig:mechanism} and Table~\ref{tab:sized}). On the corner shells $\lambda_1$ has minimum 5.003, first quartile 5.055, median 5.136, third quartile 5.360 and maximum 5.633. The designs sit on the limit of 5, just above it. On the edge shells $\lambda_1$ has minimum 14.005, median 60.41 and maximum 252.17. Compression demand over $f_c$ peaks at 0.505. Deflection over span/300 peaks at 0.285. Fig.~\ref{fig:mechanism} rounds those peaks to at most $0.51 f_c$ and at most 0.28 of span/300. Neither check governs a design.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig02_mechanism.pdf}
+\caption{Demand ratios for the 168 sized shells. Buckling governs every corner shell and the \qty{50}{mm} floor governs every edge shell. The deflection panel is the source of ``at most 0.28 of span/300''. ShellBench tag v0.3.0.}
+\label{fig:mechanism}
+\end{figure}
+
+Table~\ref{tab:sized} gives thickness, factor, period, steel and central-factor carbon by span, supports and rise. Each row covers both strategies and all seven accelerations, 14 designs. Corner thickness falls as the rise increases: \qty{105}{mm}, \qty{85}{mm} to \qty{90}{mm} and \qty{75}{mm} at \qty{10}{m}, and \qty{260}{mm} to \qty{265}{mm}, \qty{215}{mm} and \qty{185}{mm} at \qty{20}{m}. Every edge shell is \qty{50}{mm}. Corner carbon runs from 34.0 to \qty{117.3}{\kgcom}. Edge carbon sits between 21.6 and \qty{23.8}{\kgcom}. Over all 168 designs the central-factor carbon has minimum 21.588, first quartile 22.375, median 28.881 and third quartile 55.314. The maximum is \qty{117.350}{\kgcom}. Concrete is 79.9\% to 81.2\% of that carbon.
+
+\begin{table}[htbp]
+\centering
+\caption{Sized designs by span, supports and rise. Each row spans both strategies and seven values of $S_a$ (14 designs). Carbon is A1--A3 at the central factors, per square metre of plan. The band corners are in the full design table released with the dataset.}
+\label{tab:sized}
+\resizebox{\linewidth}{!}{%
+\begingroup
+\input{tables/latex/table4_sized_designs.tex}
+\endgroup
+}
+\end{table}
+
+Steel attributed to the seismic case, above the steel the gravity case already needs, peaks at \qty{0.820}{kg} on \qty{10}{m} corners, \qty{0}{kg} on \qty{10}{m} edges, \qty{57.876}{kg} on \qty{20}{m} corners and \qty{0.953}{kg} on \qty{20}{m} edges. The \qty{20}{m} corner total is 2028 to \qty{2953}{kg}. On the five cells that cross 5\%, that extra seismic steel is \qty{0}{kg}. Dividing a gravity shell's carbon at a given $S_a$ by its carbon at $S_a = 0$ gives 1.000 to 1.00004 on the \qty{10}{m} cells and 1.000 to 1.0040 on the \qty{20}{m} cells. Raising the plateau acceleration, without changing the form, moves gravity-form carbon by at most 0.4\%.
+
+\subsection{Paired carbon comparison}
+\label{sec:pairs}
+
+The paired difference at the central factors, $(C_{\mathrm{seismic}} - C_{\mathrm{gravity}}) / C_{\mathrm{gravity}}$, is plotted in Fig.~\ref{fig:pairs}. Over the 84 baseline cells the minimum is $-0.056711$, the first quartile is $-0.000327$, the median is $+0.000066$, the third quartile is $+0.000653$ and the maximum is $+0.014441$. The interquartile range is 0.000980. The median pair is a tie at the resolution of the carbon factors. Seventy-seven of the 84 pairs have the same thickness to \qty{1}{\micro\metre}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig03_strategy_difference.pdf}
+\caption{Relative A1--A3 carbon of the seismic-aware shell against the gravity shell, central factors. The band is $\pm 5\%$. Five cells fall below $-5\%$. They are one \qty{5}{mm} thickness step. ShellBench tag v0.3.0.}
+\label{fig:pairs}
+\end{figure}
+
+Two further pairs move by one \qty{5}{mm} and stay inside 5\%. Both are \qty{20}{m} corners at rise/span 0.10, and buckling governs both strategies. At \qty{0.5}{\gacc} the gravity shell is \qty{265}{mm} because $\lambda_1 = 4.967416$ at \qty{260}{mm}, and the seismic-aware shell is \qty{260}{mm} because $\lambda_1 = 5.003262$. Carbon is 117.155 against \qty{114.892}{\kgcom}, a change of $-1.93\%$. At \qty{0.6}{\gacc} the same gravity factor fails at \qty{260}{mm}, and the seismic-aware factor is 5.011580. Carbon is 117.350 against \qty{115.011}{\kgcom}, a change of $-1.99\%$. Table~\ref{tab:verdicts} reports the largest absolute difference on the \qty{20}{m} baseline as 2.0\%. These two cells are ``no meaningful difference'' under the 5\% rule. Together with the 77 ties they are the 79 pairs inside the band.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered comparison on the baseline and on three sensitivity runs. A difference below 5\% in absolute value is no meaningful difference. The headline scope is rise/span 0.15, both support types, and $S_a \geq \qty{0.2}{\gacc}$ (10 cells on each span). The headline is not made in any run. The same verdict is obtained at all four factor-band corners in every run (42 of 42 cells).}
+\label{tab:verdicts}
+\resizebox{\linewidth}{!}{%
+\begingroup
+\input{tables/latex/table5_verdicts.tex}
+\endgroup
+}
+\end{table}
+
+The five cells outside the band are the \qty{10}{m} corners of Section~\ref{sec:step}. ``Seismic cheaper'' is the same verdict at all four factor-band corners. Four of the five sit inside the headline scope. The \qty{0.1}{\gacc} cell does not, because the scope starts at \qty{0.2}{\gacc}. Table~\ref{tab:verdicts} therefore counts 4 of 10 headline cells on the \qty{10}{m} baseline and 0 of 10 on the \qty{20}{m} baseline. The headline is not made on the baseline or on any sensitivity run. On the baseline, 37 of 42 \qty{10}{m} cells and all 42 \qty{20}{m} cells are inside 5\%.
+
+\subsection{The 85 mm eigenvalue-step boundary and robustness checks}
+\label{sec:step}
+
+The five crossings are one mechanism. Thickness is accepted only when $\lambda_1 \geq 5$. On the \qty{10}{m} corner shells at rise/span 0.15, the gravity form at \qty{85}{mm} has $\lambda_1 = 4.978497$ at every $S_a$ from 0 to \qty{0.6}{\gacc}, and it fails. The stored factor does not change with $S_a$ for that geometry. The sizing record keeps the minimum factor over the load cases, and the seismic combination is not the case that sets it. The seismic-aware form at \qty{85}{mm} passes at \qty{0.1}{\gacc} to \qty{0.5}{\gacc}, with $\lambda_1 = 5.015647$, 5.043591, 5.051928, 5.045256 and 5.027792. It fails at \qty{0.6}{\gacc}, with $\lambda_1 = 4.999365$, which is 0.000635 under the limit. Accepted thickness is therefore \qty{90}{mm} against \qty{85}{mm} at \qty{0.1}{\gacc} to \qty{0.5}{\gacc}, and \qty{90}{mm} for both forms at 0 and at \qty{0.6}{\gacc}. At $S_a = 0$ the two forms match, and the carbon matches.
+
+Central-factor carbon at \qty{90}{mm} on the gravity form is \qty{39.850}{\kgcom}. At \qty{85}{mm} on the seismic-aware form it is 37.667, 37.666, 37.650, 37.626 and \qty{37.590}{\kgcom}, which is $-5.48\%$, $-5.48\%$, $-5.52\%$, $-5.58\%$ and $-5.67\%$. Seismic steel is \qty{0}{kg} on every row of this family. The gap is one thickness step of concrete, plus the minimum steel that scales with volume. At \qty{0.6}{\gacc}, where both forms are \qty{90}{mm}, the carbon is 39.850 against \qty{39.722}{\kgcom}, a change of $-0.32\%$, inside the band. Table~\ref{tab:boundary} is that record, together with the two \qty{20}{m} pairs of Section~\ref{sec:pairs} and the headline counts.
+
+\begin{table}[p]
+\centering
+\caption{Eigenvalue at the \qty{5}{mm} step below the accepted thickness, accepted A1--A3 carbon, and the headline count. Carbon is kgCO$_2$e per square metre of plan. The \qty{20}{m} lower step is \qty{260}{mm}.}
+\label{tab:boundary}
+\begingroup
+\setlength{\tabcolsep}{2pt}%
+\input{tables/tab_85mm_boundary.tex}
+\endgroup
+\end{table}
+
+The same one-step mechanism changes direction when the limit moves. At $\lambda \geq 3$, two \qty{10}{m} cells are cheaper in the gravity form. The largest absolute difference in Table~\ref{tab:verdicts} is 8.4\%, and the stored ratio is 0.08387149265624222. At \qty{55}{mm} on the \qty{10}{m} corners with rise/span 0.20, the gravity factor is 3.0003 and the seismic-aware factor is 2.936 at \qty{0.5}{\gacc} and 2.846 at \qty{0.6}{\gacc}. The carbon differences are $+8.4\%$ and $+8.2\%$. The headline holds in 4 of 10 scope cells on the \qty{10}{m} baseline and in 0 of 10 on the \qty{20}{m} baseline. It holds in 0 of 10 cells on each span at $\lambda \geq 3$, at $\lambda \geq 8$, and on the $61 \times 61$ network.
+
+At $\lambda \geq 3$ the largest absolute paired difference on \qty{20}{m} is 3.6\%, and all 42 cells stay inside 5\%. At $\lambda \geq 8$ the largest absolute difference is 1.4\% on \qty{10}{m} and 2.5\% on \qty{20}{m}. On the $61 \times 61$ network, 5 of the \qty{10}{m} cells and 12 of the \qty{20}{m} cells change thickness relative to the $41 \times 41$ baseline. The largest absolute difference is 1.5\% and 2.6\%, and every cell stays inside 5\%. That mesh run has a carbon ratio of 1.000 to 1.026 against the baseline and a maximum $T_1$ of \qty{0.318}{s}. At equal thickness, corner factors move by at most 2.0\%. In every run the verdict is the same at all four factor-band corners.
+
+Fig.~\ref{fig:drivers} puts the drivers on one scale. Over all 84 corner designs, carbon at a limit of 3 divided by baseline carbon spans 0.732 to 0.826, and at a limit of 8 it spans 1.219 to 1.295. Relative to the gravity form at $S_a = 0$ only, moving the limit from 5 to 3 multiplies carbon by 0.736 to 0.812, and from 5 to 8 by 1.220 to 1.295. The threshold moves carbon by about a fifth to three tenths. The strategy does not. The seismic-aware cost of resilience, carbon at $S_a$ divided by carbon at $S_a = 0$, spans $-5.7\%$ to $+1.5\%$. The strategy ratio spans $-5.7\%$ to $+1.4\%$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig04_carbon_drivers.pdf}
+\caption{Drivers of A1--A3 carbon. The buckling limit moves corner-shell carbon by about a fifth to three tenths. The strategy does not, apart from the one-step cells. ShellBench tag v0.3.0.}
+\label{fig:drivers}
+\end{figure}
+
+Fig.~\ref{fig:periods} shows that every baseline $T_1$ is at or below $T_g = \qty{0.35}{s}$. Fig.~\ref{fig:carbonlam} plots carbon against $\lambda_1$ at limits of 3, 5 and 8. The two strategies occupy the same region. Edge shells in the front series have $\lambda_1$ from 68 to 252 on \qty{10}{m} and from 14 to 53 on \qty{20}{m}, at 21.6 to \qty{23.8}{\kgcom}. They are the \qty{50}{mm} floor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig05_s5_periods.pdf}
+\caption{First-mode period against $T_g = \qty{0.35}{s}$. Corner shells lie on the plateau. Most edge shells lie on the rising branch. ShellBench tag v0.3.0.}
+\label{fig:periods}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig06_carbon_stability.pdf}
+\caption{A1--A3 carbon against $\lambda_1$ at limits of 3, 5 and 8. The two strategies occupy the same region. This figure is not a deflection plot. ShellBench tag v0.3.0.}
+\label{fig:carbonlam}
+\end{figure}
+
+\subsection{Formwork sensitivity}
+\label{sec:formwork}
+
+V5 compares soffit area, seismic minus gravity, divided by the gravity area, on the same 84 cells (Fig.~\ref{fig:s1}f). The largest absolute relative area difference on all 84 cells is 0.014441338775955659.
+The flag \texttt{verdict\_safe\_for\_}\allowbreak\texttt{any\_formwork} is false on five cells and true on the other 79. The five are the \qty{10}{m} corner shells at rise/span 0.15 and $S_a = 0.1$, 0.2, 0.3, 0.4 and \qty{0.5}{\gacc}. They are the same five cells that cross 5\% on concrete and steel. Table~\ref{tab:formwork} gives the area ratios as stored, without rounding.
+
+\begin{table}[htbp]
+\centering
+\caption{Relative soffit-area difference on the five cells where a formwork term need not preserve the carbon verdict. The largest absolute difference on all 84 cells, 0.014441338775955659, is not one of these five. ShellBench v0.3.0.}
+\label{tab:formwork}
+\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+$S_a$ (g) & Relative soffit-area difference \\
+\midrule
+0.1 & $+6.924587691559125 \times 10^{-5}$ \\
+0.2 & $-6.339011227407543 \times 10^{-5}$ \\
+0.3 & $-0.0005729127679526824$ \\
+0.4 & $-0.0012456668018098194$ \\
+0.5 & $-0.00221730693134492$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 79 cells inside the 5\% carbon band, no positive formwork term can push a difference across 5\%. On the five cells above, a large formwork term pulls the carbon difference of $-5.48\%$ to $-5.67\%$ back toward an area difference no larger than 0.00221730693134492. Absolute formwork carbon still needs a factor. ShellBench has none, and this repository does not supply one. The five cells are not safe for every formwork term. The other 79 are, for any positive term, because the concrete-and-steel difference is already inside the band and the areas do not open a 5\% gap by themselves.
+
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+On this matrix the carbon follows the support and the accepted buckling factor. An edge-supported shell stays at the \qty{50}{mm} floor, with $\lambda_1$ from 14 to 252, so a change of shape has no thickness to remove. A corner-supported shell is set by linear buckling, with the accepted factor between 5.003 and 5.633, and the two forms nearly agree at the same thickness. A \qty{5}{mm} step moves the carbon only when one form is just under 5 and the other just over it: five cells at \qty{10}{m}, just outside 5\%, and two at \qty{20}{m}, inside 5\%, because \qty{5}{mm} is a smaller share of \qty{260}{mm}. The \qty{10}{m} crossing disappears when the limit or the mesh moves. Whether the form-finding load included $S_a$ does not otherwise enter the carbon.
+
+The contrast with the masonry and arch results is the material. Where the section cannot take tension, a gravity form can be infeasible under a horizontal acceleration, and form-finding has to keep the thrust inside the masonry \cite{Michiels2017IASS,Michiels2018CS,MalagaChuquitaype2022}. Reinforcement takes that job. The minimum ratio is already present. Extra seismic steel peaks at \qty{57.876}{kg} on the \qty{20}{m} corners. The membrane share stays above 76\% on the corners and above 91\% on the edges (V4). The seismic-aware shape carries more bending, by up to 13 percentage points of strain energy. That is the small rise in Fig.~\ref{fig:gallery}. It sets the thickness only at the cutoff.
+
+A seismic-aware form could still matter outside these checks, or at another point on the same checks. A lower buckling limit makes the one-step difference larger and can change its sign, as the $+8.4\%$ cells at a limit of 3 already show. A larger span, or a rise below 0.10, would thicken the corner shells and would eventually meet the span/50 cutoff, which this matrix does not reach. Neither case was run. Material nonlinearity, or a geometric imperfection of the size discussed by Dul\'acska and Koll\'ar, would drop the capacity below the linear factor \cite{Dulacska1995,Hutchinson2016}. Nonlinear analyses of force-density shells report imperfection reductions of ultimate capacity of 22.1\% to 45.2\% \cite{PerezVega2026}. If those reductions differed between the two forms by more than the \qty{5}{mm} the linear model can see, the carbon ranking could change. This study has no evidence on that difference. The linear factors of the two forms are close.
+
+Four limits bound the claim. Buckling is linear elastic: no material nonlinearity, no geometric imperfection, no creep and no cracking in the mesh. The factors 3, 5 and 8 are assumptions about the product of those reductions, not a measurement of them. Changing the assumption moves corner-shell carbon by about a fifth to three tenths (Fig.~\ref{fig:drivers}), which is larger than the strategy.
+
+The seismic action is an equivalent-static horizontal load $S_a \times G_E$, one plan direction at a time, with no vertical component. It is not a response spectrum and not a time history. Seventy of 84 edge shells lie on the rising branch, so the load used there is higher than a spectrum ordinate at their own $T_1$, and their thickness does not depend on that load. A time history could still change local reinforcement or support forces. Fragility work on a free-form shell already points at the supports \cite{CaycedoGarcia2025}. Support zones here are thickened locally and then omitted from the compression check inside $0.20$ times the span, because the elastic peak is singular.
+
+Carbon is A1--A3 for concrete and bar steel, at the GB/T 51366-2019 factors and at a $\pm 25\%$ band. The band does not change a verdict in Table~\ref{tab:verdicts}. Formwork, transport beyond those factors, and modules past A1--A3 are absent. The soffit-area check clears 79 cells for any positive formwork term and does not clear the five \qty{85}{mm} cells. A published formwork factor would finish those five. This repository does not contain one.
+
+Point supports make service deflection mesh-dependent. V2 fails its 0.015 tolerance on corner deflection: the change from 61 to 81 nodes is 0.0582, while buckling passes and the 81-node deflection is 0.182 of span/300. The sized-set peak, 0.285 of span/300, does not select a thickness. These 168 were not sized by deflection. The matrix is square plans, two spans, continuous edges or point corners, three rises and seven accelerations. Discrete wall segments, a rectangular plan, and rises outside 0.10 to 0.20 are absent. ShellLab checks released force-density fixtures to $1 \times 10^{-9}$~m. It was not the solver that sized the 168 shells.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+The counts below are on the frozen 168 at ShellBench v0.3.0 factors, unless the sentence names a sensitivity run.
+
+Seventy-nine of 84 pairs stay inside the pre-registered 5\% band on A1--A3 carbon. Seventy-seven share one thickness. The other two, \qty{20}{m} corners at rise/span 0.10, drop from \qty{265}{mm} to \qty{260}{mm} and change carbon by $-1.93\%$ and $-1.99\%$. The headline that seismic-aware form-finding is cheaper is not made. It holds in 4 of 10 scope cells on the \qty{10}{m} baseline only, and in 0 of 10 cells on every other run in Table~\ref{tab:verdicts}.
+
+Linear buckling governs all 84 corner shells. The first factor has median 5.136 and stays between 5.003 and 5.633. The \qty{50}{mm} floor governs all 84 edge shells, where the first factor runs from 14 to 252. Compression peaks at 0.505 of $f_c$. Deflection peaks at 0.285 of span/300. Neither governs.
+
+The five pairs that cross 5\% are one \qty{5}{mm} step at $\lambda_1 = 5$, on \qty{10}{m} corners at rise/span 0.15 and \qty{0.1}{\gacc} to \qty{0.5}{\gacc}. Gravity at \qty{85}{mm} has $\lambda_1 = 4.978497$ and fails. The seismic-aware form passes at \qty{0.1}{\gacc} to \qty{0.5}{\gacc} and fails at \qty{0.6}{\gacc} with $\lambda_1 = 4.999365$. Carbon at the central factors is \qty{39.850}{\kgcom} at \qty{90}{mm} against 37.590 to \qty{37.667}{\kgcom} at \qty{85}{mm}. The crossing is absent from 0 of 10 scope cells at $\lambda \geq 3$, at $\lambda \geq 8$ and on the $61 \times 61$ network. At $\lambda \geq 3$ the \qty{10}{m} sign reverses, and gravity is cheaper by up to 8.4\%.
+
+Moving the corner-shell limit from 5 to 3 multiplies carbon by 0.736 to 0.812 relative to the gravity form at $S_a = 0$. Moving it from 5 to 8 multiplies carbon by 1.220 to 1.295. The form-finding strategy does not move carbon by that amount. On the five crossing cells, seismic steel is \qty{0}{kg}.
+
+Five cells are not safe for every formwork term. They are the same five \qty{85}{mm} cells. On those five the relative soffit-area difference runs from $+6.924587691559125 \times 10^{-5}$ to $-0.00221730693134492$. On the other 79 cells, no positive formwork term pushes a paired difference across 5\%. The counts above are for a linear buckling factor and an equivalent-static horizontal $S_a$.
+
+\section*{CRediT authorship contribution statement}
+
+Syed Nafiz Reja Hasib: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing - original draft, Writing - review and editing.
+
+\section*{Declaration of competing interest}
+
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+
+The sized designs, the sensitivity runs, the verification files and the figure data are archived as ShellForm v0.2.0 at \url{https://doi.org/10.5281/zenodo.24281917} \cite{ShellForm}. The concept record for all versions is \url{https://doi.org/10.5281/zenodo.24084110}. Code and the frozen result files are available at \url{https://github.com/syednafizreja/ShellForm}. Every material value, load, combination factor and carbon factor is read from ShellBench git tag v0.3.0 \cite{ShellBench}. The sized-design numbers were computed with CalculiX 2.21. A later test run of the suite used a binary that reports CalculiX 2.23 and did not recompute those numbers. Code clauses are cited as ShellBench records them. The standards are not redistributed.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+During the preparation of this work the author used AI coding and editing tools to assist with analysis code, language and plotting scripts. After using these tools, the author reviewed and verified the content as needed and takes full responsibility for all simulations, numbers and text in the publication.
+
+\let\savedthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \savedthebibliography{#1}%
+  \hbadness=10000
+  \emergencystretch=12em
+}
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}
