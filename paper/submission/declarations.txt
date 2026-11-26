@@ -1,0 +1,19 @@
+CRediT authorship contribution statement
+
+Syed Nafiz Reja Hasib: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing - original draft, Writing - review and editing.
+
+Declaration of competing interest
+
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+Data availability
+
+The sized designs, the sensitivity runs, the verification files and the figure data are archived as ShellForm v0.2.0 at https://doi.org/10.5281/zenodo.24281917. The concept record for all versions is https://doi.org/10.5281/zenodo.24084110. Code and the frozen result files are available at https://github.com/syednafizreja/ShellForm. Every material value, load, combination factor and carbon factor is read from ShellBench git tag v0.3.0. The sized-design numbers were computed with CalculiX 2.21. A later test run of the suite used a binary that reports CalculiX 2.23 and did not recompute those numbers. Code clauses are cited as ShellBench records them. The standards are not redistributed.
+
+Declaration of generative AI and AI-assisted technologies in the writing process
+
+During the preparation of this work the author used AI coding and editing tools to assist with analysis code, language and plotting scripts. After using these tools, the author reviewed and verified the content as needed and takes full responsibility for all simulations, numbers and text in the publication.

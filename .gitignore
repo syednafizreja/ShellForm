@@ -41,3 +41,6 @@ submission_package/
 
 # Local working map. Not part of the record.
 REPO_MAP.txt
+
+# Suggested reviewers for the editor. Not part of the public record.
+paper/submission/suggested_reviewers.txt

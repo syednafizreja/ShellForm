@@ -1,0 +1,4 @@
+79 of 84 pairs stay inside a pre-registered 5% carbon band.
+Buckling governs all 84 corners; a 50 mm floor governs all 84 edges.
+Five crossings are one 5 mm step at a buckling factor of 5.0.
+Those five crossings vanish at limits 3 and 8 and on a 61 by 61 mesh.

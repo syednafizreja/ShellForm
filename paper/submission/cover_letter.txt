@@ -1,0 +1,20 @@
+Dear Professor Gardner,
+
+Please consider the manuscript "When Does Seismic Form-Finding Reduce Embodied Carbon in Thin Concrete Shells? Governing Buckling and Minimum-Thickness Limits Across 168 Designs" as an original research article in Structures.
+
+The question is when a seismic-aware force-density form reduces modules A1 to A3 relative to a gravity-only form sized for the same horizontal acceleration. The matrix is 168 feasible reinforced concrete shells, in 84 pairs.
+
+Seventy-nine of the 84 pairs stay within 5%. Linear buckling governs all 84 corner shells. The 50 mm floor governs all 84 edge shells. The five pairs that cross 5% are one 5 mm thickness step at a first buckling factor of 5.0. That crossing vanishes on the 61 by 61 mesh and at buckling limits of 3 and of 8. At a limit of 3 the 10 m sign reverses, and gravity is cheaper by up to 8.4%.
+
+The paper is a code-checked shell study with a stated stability limit and the carbon consequence of that limit, which is within the scope of Structures. It extends the lateral-load form-finding of Michiels and Adriaenssens to reinforced concrete, under a carbon rule fixed before the runs. It does not claim that seismic form-finding is generally cheaper.
+
+The manuscript is not under consideration at another journal, and it will not be sent elsewhere while it is in review here. I am the sole author. I have no competing interest. The work received no specific grant.
+
+The sized designs and the figure data are at https://doi.org/10.5281/zenodo.24281917. The code and the frozen result files are at https://github.com/syednafizreja/ShellForm.
+
+Yours sincerely,
+
+Syed Nafiz Reja Hasib
+Independent researcher
+syednafiz2811@gmail.com
+ORCID: 0009-0002-7162-7890

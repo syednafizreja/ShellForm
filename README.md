@@ -76,7 +76,7 @@ Five checks beside the frozen record; no frozen setting or result changed ([note
 | V2 | Mesh convergence | λ1 changes by at most 0.6 % between 61 and 81 nodes per side |
 | V3 | Force density equilibrium | Residual below 2.5e-11 N on all 84 form-finding solves |
 | V4 | Shell action | 76-100 % of the strain energy is membrane energy |
-| V5 | Formwork | No formwork factor or reuse count can move a verdict across the 5 % rule |
+| V5 | Formwork | Five of 84 cells are not safe for every formwork term (10 m corners, rise 0.15, Sa 0.1-0.5 g). The other 79 are |
 
 The test suite (`tests/`) covers form-finding, sizing, carbon, the paper tables and the visual system, and runs on every push.
 

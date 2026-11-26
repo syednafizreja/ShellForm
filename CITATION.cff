@@ -4,8 +4,11 @@ type: software
 title: "ShellForm"
 version: 0.2.0
 date-released: "2026-11-16"
-doi: 10.5281/zenodo.24084110
+doi: 10.5281/zenodo.24281917
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24281917
+    description: ShellForm v0.2.0
   - type: doi
     value: 10.5281/zenodo.24084111
     description: ShellForm v0.1.0
