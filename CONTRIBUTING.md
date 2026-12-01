@@ -35,5 +35,3 @@ All tests must pass, and `git status` must show no change under `results/` unles
 | `(judgement)` | A judgement call rather than a sourced fact, stated so a reader can disagree with it |
 | `(to check)` | A source read in abstract or secondary form, not yet confirmed in full text |
 | `(unverified)` | A missing value, with the rule that closes it |
-
-Notes that say "the assistant" record work drafted with an AI assistant under the author's direction, as declared in the manuscript. The author checked and owns every result.

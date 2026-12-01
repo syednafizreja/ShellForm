@@ -21,7 +21,7 @@ Summary of every run, with pass flags and wall times: `results/verify_meta.json`
 
 ## V1. Complete sphere under external pressure
 
-The classical buckling pressure of a complete sphere is p_cr = 2E / √(3(1 − ν²)) · (t/R)² (Hutchinson 2016, Proc. R. Soc. A 472: 20160577, Section 3, opened by the assistant 14 Nov; Timoshenko & Gere 1961 not reachable without a library copy, so it is no longer cited. The name "Zoelly" is kept in file names only; the paper says "the classical value" because no opened source tied the formula to Zoelly). The plan called it a "spherical cap" test. We used the complete sphere, because the formula is exact for it and a cap needs a boundary condition that the formula does not have (judgement).
+The classical buckling pressure of a complete sphere is p_cr = 2E / √(3(1 − ν²)) · (t/R)² (Hutchinson 2016, Proc. R. Soc. A 472: 20160577, Section 3, opened 14 Nov; Timoshenko & Gere 1961 not reachable without a library copy, so it is no longer cited. The name "Zoelly" is kept in file names only; the paper says "the classical value" because no opened source tied the formula to Zoelly). The plan called it a "spherical cap" test. We used the complete sphere, because the formula is exact for it and a cap needs a boundary condition that the formula does not have (judgement).
 
 - Mesh: a cube projected to the sphere (equiangular), m × m S8R elements per face, m = 8, 12, 16, 20, 24 (384 to 3456 elements). Six translations fixed in a statically determinate way, so the pressure meets no reaction.
 - Material: ShellBench's E = 32.5 GPa and ν = 0.2 (`shellform.inputs`). R = 5 m, t = 0.10 and 0.05 m.
@@ -69,6 +69,6 @@ From the frozen record only (`batch_all.csv`, `sens_lam3.csv`, `sens_lam8.csv`).
 
 ## Open
 
-- Resolved 14 Nov (the assistant): cite Hutchinson 2016, Section 3, instead of Timoshenko & Gere. Author to confirm.
+- Resolved 14 Nov: cite Hutchinson 2016, Section 3, instead of Timoshenko & Gere. Author to confirm.
 - Author: a formwork factor F with its source, if the paper should give absolute A5 values (unverified).
 - A sphere run at R/t 200-500 needs finer meshes (more than 3456 elements); it would close the scope gap of V1.
