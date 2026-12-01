@@ -90,6 +90,10 @@ def board(cells: list[dict]) -> str:
                 hot = lookup[(key, rise, s_i)]
                 if hot:
                     bits.append(
+                        f'<rect class="glow" style="animation-delay:{-s_i * 0.18:.2f}s" '
+                        f'x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_w}" rx="2"/>'
+                    )
+                    bits.append(
                         f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_w}" rx="2" '
                         f'fill="{PANEL}" stroke="{ORANGE}" stroke-width="1.4"/>'
                     )
@@ -98,12 +102,20 @@ def board(cells: list[dict]) -> str:
                         f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="none" stroke="{ORANGE}" stroke-width="1.5"/>'
                     )
                     bits.append(
-                        f'<circle class="ring" cx="{cx:.1f}" cy="{cy:.1f}" r="6"/>'
+                        f'<circle class="ring" style="animation-delay:{-s_i * 0.2:.2f}s" cx="{cx:.1f}" cy="{cy:.1f}" r="6"/>'
+                    )
+                    bits.append(
+                        f'<circle class="ring back" style="animation-delay:{-s_i * 0.2:.2f}s" cx="{cx:.1f}" cy="{cy:.1f}" r="9"/>'
                     )
                 else:
+                    delay = (row * 21 + r_i * 7 + s_i) * 0.08
                     bits.append(
                         f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_w}" rx="2" '
                         f'fill="{WASH}" stroke="{LINE}"/>'
+                    )
+                    bits.append(
+                        f'<rect class="spark" style="animation-delay:{delay:.2f}s" '
+                        f'x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_w}" rx="2"/>'
                     )
         if row == 1:
             for s_i, sa in enumerate(SA):
@@ -130,21 +142,45 @@ def board(cells: list[dict]) -> str:
     .group {{ fill: {INK}; font-family: {SANS}; font-size: 13px; font-weight: 600; }}
     .tick {{ fill: {QUIET}; font-family: {SANS}; font-size: 11px; }}
     .swatch {{ fill: {MUTED}; font-family: {SANS}; font-size: 13px; }}
-    .ring {{ fill: none; stroke: {ORANGE}; stroke-width: 1.5; stroke-dasharray: 4 34; animation: draw 2.8s linear infinite; }}
-    .read {{ fill: {INK}; opacity: 0; animation: visit 4.9s ease-in-out infinite; }}
-    @keyframes draw {{ to {{ stroke-dashoffset: -34; }} }}
+    .ring {{ fill: none; stroke: {ORANGE}; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 8 30; animation: draw 2.4s linear infinite; }}
+    .ring.back {{ stroke-width: 1; stroke-dasharray: 3 40; animation-direction: reverse; opacity: 0.85; }}
+    .glow {{ fill: {ORANGE}; opacity: 0.12; animation: glow 2.2s ease-in-out infinite backwards; }}
+    .spark {{ fill: {INK}; opacity: 0; animation: spark 3.6s ease-in-out infinite backwards; }}
+    .read {{ fill: {INK}; opacity: 0; animation: visit 5.6s ease-in-out infinite backwards; }}
+    .trace {{ fill: none; stroke: {INK}; stroke-width: 1.35; stroke-linecap: round; stroke-dasharray: 16 84; animation: march 6.5s linear infinite; }}
+    .trace.soft {{ stroke: {QUIET}; stroke-dasharray: 8 92; animation-duration: 8s; animation-direction: reverse; }}
+    .rule {{ fill: none; stroke: {INK}; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 18 80; animation: march 3.2s linear infinite; }}
+    .pulse {{ fill: none; stroke: {BLUE}; stroke-width: 1.4; }}
+    .legend-ring {{ fill: none; stroke: {ORANGE}; stroke-width: 1.6; stroke-dasharray: 6 24; animation: draw 2.2s linear infinite; }}
+    @keyframes draw {{ to {{ stroke-dashoffset: -38; }} }}
+    @keyframes march {{ to {{ stroke-dashoffset: -100; }} }}
+    @keyframes glow {{
+      0%, 100% {{ opacity: 0.08; }}
+      50% {{ opacity: 0.34; }}
+    }}
+    @keyframes spark {{
+      0%, 100% {{ opacity: 0; }}
+      12% {{ opacity: 0.16; }}
+    }}
     @keyframes visit {{
       0%, 100% {{ opacity: 0; }}
-      12%, 22% {{ opacity: 0.05; }}
+      10%, 24% {{ opacity: 0.16; }}
     }}
     @media (prefers-reduced-motion: reduce) {{
-      .ring, .read {{ animation: none; }}
+      .ring, .glow, .spark, .read, .trace, .rule, .legend-ring {{ animation: none; }}
+      .pulse {{ display: none; }}
     }}
   </style>
   <rect width="1200" height="460" rx="4" fill="{PAPER}"/>
   <rect x="24" y="24" width="500" height="412" rx="4" fill="{PANEL}" stroke="{LINE}"/>
+  <rect class="trace" x="24" y="24" width="500" height="412" rx="4" pathLength="100"/>
+  <rect class="trace soft" x="24" y="24" width="500" height="412" rx="4" pathLength="100"/>
   <text class="kicker" x="52" y="68">ShellForm</text>
+  <circle cx="168" cy="62" r="3" fill="{INK}">
+    <animate attributeName="opacity" values="1;0.2;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
   <text class="count" x="48" y="168">79</text>
+  <path class="rule" d="M52 184 H148" pathLength="100"/>
   <text class="beside" x="176" y="128">of 84 pairs</text>
   <text class="beside" x="176" y="160">within 5%</text>
   <text class="body" x="52" y="214">Gravity-only and seismic-aware forms.</text>
@@ -153,13 +189,19 @@ def board(cells: list[dict]) -> str:
   <text class="body" x="52" y="302">the buckling limit: 10 m, corners,</text>
   <text class="body" x="52" y="326">rise 0.15, Sa 0.1 to 0.5 g.</text>
   <circle cx="60" cy="372" r="6" fill="{BLUE}"/>
+  <circle class="pulse" cx="60" cy="372" r="6">
+    <animate attributeName="r" values="7;16;7" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;0;0.55" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
   <text class="swatch" x="76" y="377">Gravity-only</text>
   <circle cx="230" cy="372" r="6" fill="none" stroke="{ORANGE}" stroke-width="1.6"/>
+  <circle class="legend-ring" cx="230" cy="372" r="6"/>
   <text class="swatch" x="246" y="377">Seismic-aware</text>
   <text class="tick" x="52" y="414">fig03_strategy_difference.json</text>
   {"".join(bits)}
   <text class="tick" x="590" y="430">Sa [g]</text>
   <rect x="0.5" y="0.5" width="1199" height="459" rx="4" fill="none" stroke="{LINE}"/>
+  <rect class="trace" x="0.5" y="0.5" width="1199" height="459" rx="4" pathLength="100"/>
 </svg>
 '''
 
