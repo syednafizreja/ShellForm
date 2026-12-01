@@ -1,3 +1,5 @@
+![ShellForm. 79 of 84 pairs within 5 percent. Five cells, at 10 m with corner supports, are the exception.](assets/readme_board.svg)
+
 # ShellForm
 
 Gravity-only versus seismic-aware form-finding of reinforced concrete shells: 168 sized designs, their A1-A3 embodied carbon, and an offline explorer.
